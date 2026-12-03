@@ -26,6 +26,16 @@ Then install the dependencies:
 pip install -r requirements.txt
 ```
 
+### Setup with Nix (NixOS)
+
+If you use Nix with flakes enabled, skip the steps above and run:
+
+```bash
+nix develop
+```
+
+The first time, this creates `.venv` and installs `requirements.txt` for you. Run `python main.py ...` from inside this shell. On NixOS, running it outside the shell fails with `libstdc++.so.6: cannot open shared object file`, because the shell is what tells numpy where to find that library.
+
 ## Usage
 
 Give the script a hitter, a date range, and **either** a target pitcher **or** a pitch mix. Giving both, or neither, is an error.
@@ -120,6 +130,7 @@ spray_heatmap/
   plotting.py            # stadium outline and hexbin heat map
   pipeline.py            # ties it all together
 docs/                    # images used in this README
+flake.nix, flake.lock    # Nix dev shell (nix develop)
 ```
 
 ## Data sources
